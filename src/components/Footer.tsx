@@ -11,17 +11,17 @@ export default function Footer() {
   return (
     <footer className="bg-gray-950 text-white">
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 sm:py-12 md:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12">
           {/* Brand */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <Camera className="w-6 h-6 text-amber-500" />
-              <span className="text-xl font-bold">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center gap-2 mb-3 sm:mb-4">
+              <Camera className="w-5 h-5 sm:w-6 sm:h-6 text-amber-500" />
+              <span className="text-lg sm:text-xl font-bold">
                 {CONFIG.brandName}
               </span>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6">
+            <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
               {CONFIG.tagline}. Fotografia profissional com paixão e dedicação em cada clique.
             </p>
             {/* Social icons */}
@@ -37,7 +37,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="w-10 h-10 bg-white/5 hover:bg-amber-500 rounded-full flex items-center justify-center text-gray-400 hover:text-white transition-all"
+                  className="w-9 h-9 sm:w-10 sm:h-10 bg-white/5 hover:bg-amber-500 rounded-full flex items-center justify-center text-gray-400 hover:text-white transition-all"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                     <path d={social.path} />
@@ -49,10 +49,10 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-semibold text-white mb-4 uppercase tracking-wider text-sm">
+            <h4 className="font-semibold text-white mb-3 sm:mb-4 uppercase tracking-wider text-xs sm:text-sm">
               Navegação
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-2 sm:space-y-3">
               {[
                 { label: "Início", href: "#inicio" },
                 { label: "Sobre", href: "#sobre" },
@@ -70,7 +70,7 @@ export default function Footer() {
                         .querySelector(link.href)
                         ?.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="text-gray-400 hover:text-amber-400 text-sm transition-colors"
+                    className="text-gray-400 hover:text-amber-400 text-xs sm:text-sm transition-colors"
                   >
                     {link.label}
                   </a>
@@ -81,13 +81,13 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-semibold text-white mb-4 uppercase tracking-wider text-sm">
+            <h4 className="font-semibold text-white mb-3 sm:mb-4 uppercase tracking-wider text-xs sm:text-sm">
               Serviços
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-2 sm:space-y-3">
               {CONFIG.services.map((s, i) => (
                 <li key={i}>
-                  <span className="text-gray-400 text-sm">{s.title}</span>
+                  <span className="text-gray-400 text-xs sm:text-sm">{s.title}</span>
                 </li>
               ))}
             </ul>
@@ -95,33 +95,33 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-semibold text-white mb-4 uppercase tracking-wider text-sm">
+            <h4 className="font-semibold text-white mb-3 sm:mb-4 uppercase tracking-wider text-xs sm:text-sm">
               Contato
             </h4>
-            <ul className="space-y-4">
+            <ul className="space-y-3 sm:space-y-4">
               <li>
                 <a
                   href={`https://wa.me/${CONFIG.phone.replace(/\+/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-gray-400 hover:text-amber-400 text-sm transition-colors"
+                  className="flex items-center gap-2 sm:gap-3 text-gray-400 hover:text-amber-400 text-xs sm:text-sm transition-colors"
                 >
-                  <Phone className="w-4 h-4 flex-shrink-0" />
+                  <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
                   {CONFIG.phoneDisplay}
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${CONFIG.email}`}
-                  className="flex items-center gap-3 text-gray-400 hover:text-amber-400 text-sm transition-colors"
+                  className="flex items-center gap-2 sm:gap-3 text-gray-400 hover:text-amber-400 text-xs sm:text-sm transition-colors break-all"
                 >
-                  <Mail className="w-4 h-4 flex-shrink-0" />
+                  <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
                   {CONFIG.email}
                 </a>
               </li>
               <li>
-                <div className="flex items-start gap-3 text-gray-400 text-sm">
-                  <MapPin className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2 sm:gap-3 text-gray-400 text-xs sm:text-sm">
+                  <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0 mt-0.5" />
                   <span>
                     {CONFIG.address}
                     <br />
@@ -137,22 +137,22 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 text-sm text-center sm:text-left">
-            © {currentYear} {CONFIG.brandName}. Todos os direitos reservados.
+      <div className="border-t border-white/5 safe-bottom">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+          <p className="text-gray-500 text-xs sm:text-sm text-center sm:text-left">
+            &copy; {currentYear} {CONFIG.brandName}. Todos os direitos reservados.
           </p>
-          <div className="flex items-center gap-1 text-gray-500 text-sm">
+          <div className="flex items-center gap-1 text-gray-500 text-xs sm:text-sm">
             <span>Feito com</span>
-            <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
+            <Heart className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-500 fill-red-500" />
             <span>por {CONFIG.photographerName}</span>
           </div>
           <button
             onClick={scrollToTop}
-            className="w-10 h-10 bg-white/5 hover:bg-amber-500 rounded-full flex items-center justify-center text-gray-400 hover:text-white transition-all"
+            className="w-9 h-9 sm:w-10 sm:h-10 bg-white/5 hover:bg-amber-500 rounded-full flex items-center justify-center text-gray-400 hover:text-white transition-all"
             aria-label="Voltar ao topo"
           >
-            <ArrowUp className="w-5 h-5" />
+            <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
       </div>
